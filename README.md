@@ -1,12 +1,18 @@
-# Abricot.co — API back-end (PHP)
+# Abricot.co — API back-end (PHP) et front-end (Next.js)
 
-API REST de l'application **Abricot.co**, SaaS de gestion de projets et de tâches.
+Application **Abricot.co**, SaaS de gestion de projets et de tâches.
 Ce dépôt est le **starter back-end de l'option PHP** : une partie de l'API est déjà opérationnelle,
 une pull request d'un collègue est en attente de revue, et certaines fonctionnalités restent à développer.
 
-> Stack : PHP 8.2+ natif (sans framework), PDO / SQLite, JWT (firebase/php-jwt), Composer, OpenAPI 3.
->
-> L'API est **séparée du front-end React** : les deux applications communiquent uniquement en HTTP/JSON.
+Le dépôt héberge désormais les **deux applications** :
+
+| Dossier | Rôle | Techno |
+|---|---|---|
+| `APP/` (racine) | API REST | PHP 8.2+ natif, PDO / SQLite, JWT, Composer, OpenAPI 3 |
+| `frontend/` | Interface utilisateur | Next.js 16 (App Router), React 19, TypeScript |
+
+Les deux applications communiquent **uniquement en HTTP/JSON**, sur deux ports distincts.
+
 
 ---
 
@@ -64,6 +70,46 @@ Par défaut : `http://localhost:3000` (Next.js) et `http://localhost:5173` (Vite
 
 ---
 
+## 🖥️ Front-end (Next.js)
+
+Prérequis : **Node.js 20 ou plus** et npm. Vérifiez avec `node -v` et `npm -v`.
+
+```bash
+cd frontend
+
+# 1. Variables d'environnement : URL de l'API consommée par le navigateur
+cp .env.example .env.local
+
+# 2. Dépendances
+npm install
+
+# 3. Serveur de développement
+npm run dev
+```
+
+- Interface : http://localhost:3000
+- L'API doit tourner en parallèle (`composer start` depuis la racine du dépôt).
+
+| Variable | Rôle | Valeur par défaut |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | URL de base de l'API PHP, sans slash final | `http://localhost:8000` |
+
+| Script | Rôle |
+|---|---|
+| `npm run dev` | Démarre Next.js sur http://localhost:3000 |
+| `npm run build` | Compile l'application pour la production |
+| `npm start` | Lance le build de production |
+| `npm run lint` | Analyse statique ESLint |
+
+La page d'accueil interroge `GET /health` **depuis le navigateur** : elle sert de test d'intégration
+front ↔ back et valide du même coup la configuration CORS. Si elle affiche « API injoignable »,
+vérifiez que le back-end tourne bien sur le port attendu.
+
+Le framework CSS (Tailwind ou Bootstrap) sera arbitré après réception de la maquette Figma ;
+en attendant, la mise en forme repose sur `frontend/src/app/globals.css`.
+
+---
+
 ## 🗂️ Structure du projet
 
 ```
@@ -79,6 +125,10 @@ src/
   Repositories/        Requêtes SQL (PDO, requêtes préparées)
   Services/            Validation, JWT, droits d'accès
   Support/             Identifiants, dates, tri des tâches
+frontend/
+  src/app/             Routes et layouts Next.js (App Router)
+  src/components/      Composants React
+  src/lib/api.ts       Client HTTP et types partagés de l'API
 ```
 
 ---
@@ -192,6 +242,21 @@ Chaque route ajoutée ou modifiée doit être documentée dans `docs/openapi.yam
 
 ## 🤝 Contribution
 
-- Une branche par fonctionnalité ou correction (`feature/...`, `fix/...`), fusionnée dans `main` via une pull request relue.
-- Messages de commit explicites, au format [Conventional Commits](https://www.conventionalcommits.org/fr/) (`feat:`, `fix:`, `docs:`...).
-- Ne versionnez jamais le fichier `.env`, le dossier `vendor/` ni la base de données locale.
+### Stratégie de branches
+
+```
+main      ← état stable, démontrable
+  └ develop ← intégration continue du travail en cours
+      └ feature/... , fix/... , chore/... , docs/...
+```
+
+- `develop` est la branche d'intégration : toute nouvelle fonctionnalité y est fusionnée via une pull request relue.
+- `main` ne reçoit que les versions stables, par fusion de `develop`.
+- Une branche par fonctionnalité ou correction, créée depuis `develop` et supprimée après fusion.
+- Les messages de commit suivent [Conventional Commits](https://www.conventionalcommits.org/fr/) :
+  `type(scope): description`, avec `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
+  et les scopes `auth`, `projects`, `tasks`, `comments`, `dashboard`, `api`, `db`, `front`, `ui`, `docs`, `ci`, `deps`.
+  Exemple : `fix(tasks): renvoie 404 quand la tâche n'existe pas`.
+- Chaque route ajoutée ou modifiée doit être documentée dans `docs/openapi.yaml` dans le même commit.
+- Ne versionnez jamais les fichiers `.env` / `.env.local`, les dossiers `vendor/` et `node_modules/`, ni la base de données locale.
+
