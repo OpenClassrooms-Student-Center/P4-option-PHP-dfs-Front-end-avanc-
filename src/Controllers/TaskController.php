@@ -35,7 +35,7 @@ final class TaskController extends Controller
     /** GET /projects/{id}/tasks/{taskId} */
     public function show(Request $request): JsonResponse
     {
-        $task = $this->tasks->findById($request->param('taskId'));
+        $task = $this->tasks->findById($request->param('id'), $request->param('taskId'));
 
         if ($task === null) {
             return JsonResponse::success('Aucune tâche trouvée', ['task' => null]);

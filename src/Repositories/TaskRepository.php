@@ -66,12 +66,12 @@ final class TaskRepository
     }
 
     /**
-     * Détail d'une tâche
+     * Détail d'une tâche rattachée au projet donné (null si absente ou hors projet).
      */
-    public function findById(string $taskId): ?array
+    public function findById(string $projectId, string $taskId): ?array
     {
-        $statement = $this->db->prepare(self::SELECT_TASK . ' WHERE t.id = ?');
-        $statement->execute([$taskId]);
+        $statement = $this->db->prepare(self::SELECT_TASK . ' WHERE t.id = ? AND t.projectId = ?');
+        $statement->execute([$taskId, $projectId]);
 
         return $this->hydrate($statement->fetchAll())[0] ?? null;
     }
