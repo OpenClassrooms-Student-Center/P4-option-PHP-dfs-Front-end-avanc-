@@ -38,7 +38,7 @@ final class TaskController extends Controller
         $task = $this->tasks->findById($request->param('id'), $request->param('taskId'));
 
         if ($task === null) {
-            return JsonResponse::success('Aucune tâche trouvée', ['task' => null]);
+            throw HttpException::notFound('Tâche non trouvée', 'TASK_NOT_FOUND');
         }
 
         return JsonResponse::success('Tâche récupérée avec succès', ['task' => $task]);
