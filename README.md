@@ -228,13 +228,35 @@ puis **reviewez-la avant toute fusion**.
 Votre revue doit laisser une trace exploitable (commentaires de PR ou note de revue) et distinguer
 ce qui est bloquant, ce qui est à améliorer et les simples questions.
 
-### 2. Fonctionnalités à développer
+### 2. Revue de la PR #1 — verdict : 🔴 modifications requises
+
+Revue réalisée le 15/12/2026, sans modification du code de la PR : lecture du diff, analyse statique
+et tests HTTP contre `origin/feature/tasks-read` exécutée sur la base du seed.
+**Note complète : [`docs/reviews/PR-001-feature-tasks-read.md`](docs/reviews/PR-001-feature-tasks-read.md).**
+
+Points bloquants :
+
+- **B1 — IDOR** : `GET /projects/{id}/tasks/{taskId}` ne vérifie pas que la tâche appartient au
+  projet `{id}` ; un membre d'un autre projet lit la tâche (vérifié : alice → tâche du projet d'Emma, `200`).
+- **B2 — code HTTP** : tâche inexistante renvoyée en `200` avec `data.task = null` au lieu de `404 TASK_NOT_FOUND`.
+- **B3 — tri** : `ORDER BY t.priority DESC` est alphabétique (`URGENT, MEDIUM, LOW, HIGH`) au lieu de
+  l'ordre métier `TaskSorter` (HIGH en dernier dans la réponse).
+- **B4 — performance** : N+1 requêtes (1 + 2 par tâche ; 11 requêtes pour 5 tâches) au lieu de
+  réutiliser `hydrate()` (3 requêtes).
+- **B5 — documentation** : aucune route documentée dans `docs/openapi.yaml` (TODO toujours en place).
+
+Vérifiés conformes : `401` sans jeton, `403 FORBIDDEN` pour un non-membre, `404 PROJECT_NOT_FOUND`
+pour un projet inexistant, accès autorisé au propriétaire, à l'administrateur et au contributeur,
+enveloppe `{success, message, data}`. Améliorations et questions à l'auteur : voir la note.
+Les correctifs seront traités à l'étape 4 ; la PR n'est pas fusionnée en l'état.
+
+### 3. Fonctionnalités à développer
 
 Les endpoints 🛠️ du tableau ci-dessus : création, modification et suppression des tâches (avec leurs
 assignations), et gestion complète des commentaires. Les règles à respecter sont décrites dans la section
 « Droits d'accès » et dans les commentaires `TODO` des contrôleurs et des repositories.
 
-### 3. Documentation
+### 4. Documentation
 
 Chaque route ajoutée ou modifiée doit être documentée dans `docs/openapi.yaml` (visualisation sur http://localhost:8000/api-docs).
 
