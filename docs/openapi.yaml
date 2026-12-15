@@ -511,7 +511,72 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  # TODO (étudiant) : documenter ici les routes des tâches et des commentaires
+  "/projects/{id}/tasks":
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      summary: Tâches d'un projet, les plus urgentes d'abord (membres uniquement)
+      tags:
+        - Tâches
+      responses:
+        "200":
+          description: Tâches triées par priorité puis par échéance, avec créateur,
+            assignations et commentaires
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          tasks:
+                            type: array
+                            items:
+                              $ref: "#/components/schemas/Task"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/ProjectNotFound"
+  "/projects/{id}/tasks/{taskId}":
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/TaskId"
+    get:
+      summary: Détail d'une tâche du projet (membres uniquement)
+      tags:
+        - Tâches
+      responses:
+        "200":
+          description: Tâche avec son créateur, son projet, ses assignations et ses commentaires
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          task:
+                            $ref: "#/components/schemas/Task"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, ou tâche absente ou rattachée à un autre projet
+            (PROJECT_NOT_FOUND, TASK_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  # TODO (étudiant) : documenter ici les routes d'écriture des tâches et les commentaires
   # (/projects/{id}/tasks..., /projects/{id}/tasks/{taskId}/comments...)
   /dashboard/assigned-tasks:
     get:
@@ -661,6 +726,16 @@ components:
             success: false
             message: Projet non trouvé
             error: PROJECT_NOT_FOUND
+    TaskNotFound:
+      description: Tâche introuvable dans ce projet
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            success: false
+            message: Tâche non trouvée
+            error: TASK_NOT_FOUND
   schemas:
     User:
       type: object
