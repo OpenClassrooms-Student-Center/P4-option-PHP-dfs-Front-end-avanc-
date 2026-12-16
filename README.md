@@ -39,13 +39,14 @@ composer start
 - Documentation interactive (Swagger) : http://localhost:8000/api-docs
 - Santé de l'API : http://localhost:8000/health
 
-| Script | Rôle |
-|---|---|
-| `composer start` | Démarre l'API sur http://localhost:8000 |
-| `composer setup` | Recrée la base (`database/schema.sql`) et la peuple |
-| `composer db:init` | Recrée la base vide (⚠️ supprime les données) |
-| `composer seed` | Réinitialise les données de test (⚠️ vide la base) |
-| `composer lint` | Vérifie la syntaxe de tous les fichiers PHP |
+
+| Script             | Rôle                                                  |
+| ------------------ | ------------------------------------------------------ |
+| `composer start`   | Démarre l'API sur http://localhost:8000               |
+| `composer setup`   | Recrée la base (`database/schema.sql`) et la peuple   |
+| `composer db:init` | Recrée la base vide (⚠️ supprime les données)      |
+| `composer seed`    | Réinitialise les données de test (⚠️ vide la base) |
+| `composer lint`    | Vérifie la syntaxe de tous les fichiers PHP           |
 
 Pour explorer la base SQLite (`database/abricot.sqlite`), utilisez par exemple l'extension SQLite de votre IDE ou [DB Browser for SQLite](https://sqlitebrowser.org/).
 
@@ -53,12 +54,13 @@ Pour explorer la base SQLite (`database/abricot.sqlite`), utilisez par exemple l
 
 Tous les comptes ont le mot de passe **`P@ssword123`**.
 
-| Utilisateur | Email | Rôle notable |
-|---|---|---|
-| Alice Martin | alice@example.com | Propriétaire du projet « Application E-commerce » |
-| Bob Dupont | bob@example.com | Administrateur du projet « Application E-commerce » |
-| Caroline Leroy | caroline@example.com | Contributrice du projet « Application E-commerce » |
-| Emma Rousseau | emma@example.com | Propriétaire du projet « Système de Gestion RH » |
+
+| Utilisateur    | Email                | Rôle notable                                         |
+| -------------- | -------------------- | ----------------------------------------------------- |
+| Alice Martin   | alice@example.com    | Propriétaire du projet « Application E-commerce »  |
+| Bob Dupont     | bob@example.com      | Administrateur du projet « Application E-commerce » |
+| Caroline Leroy | caroline@example.com | Contributrice du projet « Application E-commerce »  |
+| Emma Rousseau  | emma@example.com     | Propriétaire du projet « Système de Gestion RH »  |
 
 Les autres comptes (david, francois, gabrielle, henri, isabelle, jacques @example.com) sont membres d'autres projets.
 
@@ -137,17 +139,18 @@ frontend/
 
 Tous les utilisateurs ont le même compte ; leurs droits dépendent de leur rôle **dans chaque projet**.
 
-| Action | Propriétaire | Administrateur | Contributeur | Non-membre |
-|---|:-:|:-:|:-:|:-:|
-| Créer un projet (on en devient propriétaire) | ✅ | ✅ | ✅ | ✅ |
-| Consulter le projet et ses tâches | ✅ | ✅ | ✅ | ❌ 403 |
-| Modifier le projet | ✅ | ✅ | ❌ 403 | ❌ 403 |
-| Ajouter / retirer des contributeurs | ✅ | ✅ | ❌ 403 | ❌ 403 |
-| Supprimer le projet | ✅ | ❌ 403 | ❌ 403 | ❌ 403 |
-| Créer / modifier / supprimer une tâche | ✅ | ✅ | ✅ | ❌ 403 |
-| Commenter une tâche | ✅ | ✅ | ✅ | ❌ 403 |
-| Modifier un commentaire | auteur uniquement | auteur uniquement | auteur uniquement | ❌ |
-| Supprimer un commentaire | ✅ | ✅ | auteur uniquement | ❌ |
+
+| Action                                         |   Propriétaire   |  Administrateur  |   Contributeur   | Non-membre |
+| ---------------------------------------------- | :---------------: | :---------------: | :---------------: | :--------: |
+| Créer un projet (on en devient propriétaire) |        ✅        |        ✅        |        ✅        |     ✅     |
+| Consulter le projet et ses tâches             |        ✅        |        ✅        |        ✅        |   ❌ 403   |
+| Modifier le projet                             |        ✅        |        ✅        |      ❌ 403      |   ❌ 403   |
+| Ajouter / retirer des contributeurs            |        ✅        |        ✅        |      ❌ 403      |   ❌ 403   |
+| Supprimer le projet                            |        ✅        |      ❌ 403      |      ❌ 403      |   ❌ 403   |
+| Créer / modifier / supprimer une tâche       |        ✅        |        ✅        |        ✅        |   ❌ 403   |
+| Commenter une tâche                           |        ✅        |        ✅        |        ✅        |   ❌ 403   |
+| Modifier un commentaire                        | auteur uniquement | auteur uniquement | auteur uniquement |     ❌     |
+| Supprimer un commentaire                       |        ✅        |        ✅        | auteur uniquement |     ❌     |
 
 Le propriétaire est exposé avec le rôle `ADMIN` dans le champ `userRole` des projets.
 
@@ -158,26 +161,27 @@ Le propriétaire est exposé avec le rôle `ADMIN` dans le champ `userRole` des 
 Toutes les routes, sauf `/auth/register`, `/auth/login` et `/health`, nécessitent le header
 `Authorization: Bearer <token>`.
 
-| | Méthode | Route | Description |
-|---|---|---|---|
-| ✅ | POST | `/auth/register` | Inscription |
-| ✅ | POST | `/auth/login` | Connexion |
-| ✅ | GET / PUT | `/auth/profile` | Lire / modifier son profil |
-| ✅ | PUT | `/auth/password` | Modifier son mot de passe |
-| ✅ | GET | `/users/search?query=` | Rechercher des utilisateurs (autocomplete) |
-| ✅ | GET / POST | `/projects` | Lister ses projets / créer un projet |
-| ✅ | GET / PUT / DELETE | `/projects/:id` | Détail / modification / suppression d'un projet |
-| ✅ | POST | `/projects/:id/contributors` | Ajouter un contributeur |
-| ✅ | DELETE | `/projects/:id/contributors/:userId` | Retirer un contributeur |
-| ✅ | GET | `/dashboard/assigned-tasks` | Tâches assignées (les plus urgentes d'abord) |
-| ✅ | GET | `/dashboard/projects-with-tasks` | Projets où l'on a des tâches assignées |
-| ✅ | GET | `/dashboard/stats` | Statistiques personnelles |
-| 🔍 | GET | `/projects/:id/tasks` | Tâches d'un projet — **PR `feature/tasks-read`** |
-| 🔍 | GET | `/projects/:id/tasks/:taskId` | Détail d'une tâche — **PR `feature/tasks-read`** |
-| 🛠️ | POST | `/projects/:id/tasks` | Créer une tâche — **à implémenter** |
-| 🛠️ | PUT / DELETE | `/projects/:id/tasks/:taskId` | Modifier / supprimer une tâche — **à implémenter** |
-| 🛠️ | GET / POST | `/projects/:id/tasks/:taskId/comments` | Lister / ajouter des commentaires — **à implémenter** |
-| 🛠️ | GET / PUT / DELETE | `/projects/:id/tasks/:taskId/comments/:commentId` | Détail / modification / suppression d'un commentaire — **à implémenter** |
+
+|      | Méthode           | Route                                             | Description                                                                 |
+| ---- | ------------------ | ------------------------------------------------- | --------------------------------------------------------------------------- |
+| ✅   | POST               | `/auth/register`                                  | Inscription                                                                 |
+| ✅   | POST               | `/auth/login`                                     | Connexion                                                                   |
+| ✅   | GET / PUT          | `/auth/profile`                                   | Lire / modifier son profil                                                  |
+| ✅   | PUT                | `/auth/password`                                  | Modifier son mot de passe                                                   |
+| ✅   | GET                | `/users/search?query=`                            | Rechercher des utilisateurs (autocomplete)                                  |
+| ✅   | GET / POST         | `/projects`                                       | Lister ses projets / créer un projet                                       |
+| ✅   | GET / PUT / DELETE | `/projects/:id`                                   | Détail / modification / suppression d'un projet                            |
+| ✅   | POST               | `/projects/:id/contributors`                      | Ajouter un contributeur                                                     |
+| ✅   | DELETE             | `/projects/:id/contributors/:userId`              | Retirer un contributeur                                                     |
+| ✅   | GET                | `/dashboard/assigned-tasks`                       | Tâches assignées (les plus urgentes d'abord)                              |
+| ✅   | GET                | `/dashboard/projects-with-tasks`                  | Projets où l'on a des tâches assignées                                   |
+| ✅   | GET                | `/dashboard/stats`                                | Statistiques personnelles                                                   |
+| 🔍   | GET                | `/projects/:id/tasks`                             | Tâches d'un projet —**PR `feature/tasks-read`**                           |
+| 🔍   | GET                | `/projects/:id/tasks/:taskId`                     | Détail d'une tâche —**PR `feature/tasks-read`**                          |
+| 🛠️ | POST               | `/projects/:id/tasks`                             | Créer une tâche —**à implémenter**                                     |
+| 🛠️ | PUT / DELETE       | `/projects/:id/tasks/:taskId`                     | Modifier / supprimer une tâche —**à implémenter**                       |
+| 🛠️ | GET / POST         | `/projects/:id/tasks/:taskId/comments`            | Lister / ajouter des commentaires —**à implémenter**                     |
+| 🛠️ | GET / PUT / DELETE | `/projects/:id/tasks/:taskId/comments/:commentId` | Détail / modification / suppression d'un commentaire —**à implémenter** |
 
 Les routes 🛠️ sont déjà déclarées dans `config/routes.php` mais répondent `501 NOT_IMPLEMENTED`.
 
@@ -195,14 +199,15 @@ Les routes 🛠️ sont déjà déclarées dans `config/routes.php` mais répond
   "data": { "errors": [{ "field": "title", "message": "Le titre de la tâche est requis" }] } }
 ```
 
-| Code HTTP | Codes `error` utilisés |
-|---|---|
-| 400 | `VALIDATION_ERROR`, `INVALID_JSON`, `INVALID_QUERY`, `INVALID_ASSIGNEES` |
-| 401 | `UNAUTHORIZED`, `INVALID_CREDENTIALS`, `INVALID_CURRENT_PASSWORD` |
-| 403 | `FORBIDDEN` |
-| 404 | `NOT_FOUND`, `PROJECT_NOT_FOUND`, `TASK_NOT_FOUND`, `COMMENT_NOT_FOUND`, `USER_NOT_FOUND`, `MEMBER_NOT_FOUND` |
-| 409 | `EMAIL_ALREADY_EXISTS`, `USER_ALREADY_MEMBER` |
-| 500 | `INTERNAL_SERVER_ERROR` |
+
+| Code HTTP | Codes`error` utilisés                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------- |
+| 400       | `VALIDATION_ERROR`, `INVALID_JSON`, `INVALID_QUERY`, `INVALID_ASSIGNEES`                                      |
+| 401       | `UNAUTHORIZED`, `INVALID_CREDENTIALS`, `INVALID_CURRENT_PASSWORD`                                             |
+| 403       | `FORBIDDEN`                                                                                                   |
+| 404       | `NOT_FOUND`, `PROJECT_NOT_FOUND`, `TASK_NOT_FOUND`, `COMMENT_NOT_FOUND`, `USER_NOT_FOUND`, `MEMBER_NOT_FOUND` |
+| 409       | `EMAIL_ALREADY_EXISTS`, `USER_ALREADY_MEMBER`                                                                 |
+| 500       | `INTERNAL_SERVER_ERROR`                                                                                       |
 
 ---
 
@@ -217,6 +222,7 @@ puis **reviewez-la avant toute fusion**.
 > **feat(tasks) : lecture des tâches d'un projet**
 >
 > Ajoute les deux routes de lecture des tâches dont le front-end a besoin pour la page projet :
+>
 > - `GET /projects/:id/tasks` : liste des tâches du projet, les plus urgentes en premier ;
 > - `GET /projects/:id/tasks/:taskId` : détail d'une tâche.
 >
