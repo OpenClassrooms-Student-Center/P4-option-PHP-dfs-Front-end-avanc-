@@ -216,8 +216,9 @@ Les routes 🛠️ sont déjà déclarées dans `config/routes.php` mais répond
 ### 1. Pull request à reviewer : `feature/tasks-read`
 
 Sami, développeur de l'équipe, a commencé la gestion des tâches sur la branche `feature/tasks-read`.
-Ouvrez une pull request `feature/tasks-read` → `main` sur votre dépôt GitHub en reprenant sa description ci-dessous,
-puis **reviewez-la avant toute fusion**.
+La pull request #1 `feature/tasks-read` → `main` a été ouverte, revue (voir ci-dessous) puis
+fusionnée le 16/12/2026 après correction des points bloquants (merge commit `1798a93`).
+Sa description d'origine :
 
 > **feat(tasks) : lecture des tâches d'un projet**
 >
@@ -231,10 +232,10 @@ puis **reviewez-la avant toute fusion**.
 >
 > Testé avec Postman sur le jeu de données du seed.
 
-Votre revue doit laisser une trace exploitable (commentaires de PR ou note de revue) et distinguer
+La revue a laissé une trace exploitable (commentaire de PR et note de revue) distinguant
 ce qui est bloquant, ce qui est à améliorer et les simples questions.
 
-### 2. Revue de la PR #1 — verdict : 🔴 modifications requises
+### 2. Revue de la PR #1 — verdict initial : 🔴 modifications requises
 
 Revue réalisée le 15/12/2026, sans modification du code de la PR : lecture du diff, analyse statique
 et tests HTTP contre `origin/feature/tasks-read` exécutée sur la base du seed.
@@ -254,7 +255,11 @@ Points bloquants :
 Vérifiés conformes : `401` sans jeton, `403 FORBIDDEN` pour un non-membre, `404 PROJECT_NOT_FOUND`
 pour un projet inexistant, accès autorisé au propriétaire, à l'administrateur et au contributeur,
 enveloppe `{success, message, data}`. Améliorations et questions à l'auteur : voir la note.
-Les correctifs seront traités à l'étape 4 ; la PR n'est pas fusionnée en l'état.
+
+Suivi : les cinq points bloquants ont été corrigés dans la PR (`perf(tasks)` `d3244a4`,
+`fix(tasks)` `5894fba`, `3ac8e21`, `ef9a650`, `docs(api)` `8688777`), revérifiés (tri
+`URGENT → HIGH → MEDIUM → LOW`, `404 TASK_NOT_FOUND` sur tâche absente ou hors projet,
+`3` requêtes pour la liste), puis la PR a été fusionnée.
 
 ### 3. Fonctionnalités à développer
 
@@ -273,14 +278,13 @@ Chaque route ajoutée ou modifiée doit être documentée dans `docs/openapi.yam
 ### Stratégie de branches
 
 ```
-main      ← état stable, démontrable
-  └ develop ← intégration continue du travail en cours
-      └ feature/... , fix/... , chore/... , docs/...
+main  ← branche unique et permanente : état stable, démontrable
+  └ feature/... , fix/... , chore/... , docs/...
 ```
 
-- `develop` est la branche d'intégration : toute nouvelle fonctionnalité y est fusionnée via une pull request relue.
-- `main` ne reçoit que les versions stables, par fusion de `develop`.
-- Une branche par fonctionnalité ou correction, créée depuis `develop` et supprimée après fusion.
+- `main` est la seule branche permanente : toute évolution part d'une branche dédiée créée depuis `main`
+  et y revient par une pull request relue.
+- Une branche par fonctionnalité ou correction, supprimée après fusion une fois la PR fermée.
 - Les messages de commit suivent [Conventional Commits](https://www.conventionalcommits.org/fr/) :
   `type(scope): description`, avec `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
   et les scopes `auth`, `projects`, `tasks`, `comments`, `dashboard`, `api`, `db`, `front`, `ui`, `docs`, `ci`, `deps`.

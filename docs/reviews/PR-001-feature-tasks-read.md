@@ -8,6 +8,7 @@
 | **Revue** | 15/12/2026 |
 | **Périmètre** | 3 fichiers, +92 lignes : `config/routes.php`, `src/Controllers/TaskController.php`, `src/Repositories/TaskRepository.php` |
 | **Verdict** | 🔴 **Modifications requises** — 5 points bloquants, fusion en l'état refusée |
+| **Suivi** | 16/12/2026 — 5 bloquants corrigés dans la PR (`d3244a4`, `5894fba`, `3ac8e21`, `ef9a650`, `8688777`), revérifiés, PR #1 fusionnée (`1798a93`) |
 
 Méthode : lecture du diff, revue statique, puis tests HTTP contre la branche exécutée dans un
 arbre de travail isolé (`origin/feature/tasks-read`), sur la base du seed, comptes
