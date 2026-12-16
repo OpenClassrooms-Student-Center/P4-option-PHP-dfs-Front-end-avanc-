@@ -8,6 +8,11 @@
 *.sqlite-journal
 *.db
 
+# Front-end Node.js (ceinture et bretelles en plus de frontend/.gitignore)
+node_modules/
+.next/
+.env*.local
+
 # Système / IDE
 .DS_Store
 .idea/
