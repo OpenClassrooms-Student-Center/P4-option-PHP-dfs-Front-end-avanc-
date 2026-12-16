@@ -6,6 +6,7 @@ namespace App\Repositories;
 
 use App\Core\Database;
 use App\Support\Clock;
+use App\Support\TaskSorter;
 use PDO;
 
 /**
@@ -49,6 +50,30 @@ final class TaskRepository
         $statement->execute([$projectId]);
 
         return array_map(fn (array $row) => $this->mapTask($row, withProject: false), $statement->fetchAll());
+    }
+
+    /**
+     * Tâches d'un projet, les plus urgentes en premier.
+     * Le tri métier (priorité puis échéance) est appliqué par TaskSorter : un
+     * ORDER BY sur la colonne texte priority serait alphabétique.
+     */
+    public function findByProject(string $projectId): array
+    {
+        $statement = $this->db->prepare(self::SELECT_TASK . ' WHERE t.projectId = ?');
+        $statement->execute([$projectId]);
+
+        return TaskSorter::byUrgency($this->hydrate($statement->fetchAll()));
+    }
+
+    /**
+     * Détail d'une tâche rattachée au projet donné (null si absente ou hors projet).
+     */
+    public function findById(string $projectId, string $taskId): ?array
+    {
+        $statement = $this->db->prepare(self::SELECT_TASK . ' WHERE t.id = ? AND t.projectId = ?');
+        $statement->execute([$taskId, $projectId]);
+
+        return $this->hydrate($statement->fetchAll())[0] ?? null;
     }
 
     /*
