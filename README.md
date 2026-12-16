@@ -47,6 +47,7 @@ composer start
 | `composer db:init` | Recrée la base vide (⚠️ supprime les données)      |
 | `composer seed`    | Réinitialise les données de test (⚠️ vide la base) |
 | `composer lint`    | Vérifie la syntaxe de tous les fichiers PHP           |
+| `composer test`    | Lance la suite PHPUnit (87 tests, base `database/test.sqlite` isolée) |
 
 Pour explorer la base SQLite (`database/abricot.sqlite`), utilisez par exemple l'extension SQLite de votre IDE ou [DB Browser for SQLite](https://sqlitebrowser.org/).
 
@@ -284,8 +285,14 @@ rollback transactionnel, `composer lint` et validation OpenAPI.
 - **Robustesse** : A1 liste `assigneeIds` bornée à 50 (`39d8ef9`), documentée dans OpenAPI.
 - **Sécurité** : IDOR tâche/projet et commentaire/tâche couverts (404), droits commentaires conformes
   à la matrice (`403`), requêtes préparées uniquement, transactions avec rollback.
+- **Tests** : suite PHPUnit versionnée (`tests/`, 87 tests, 360 assertions) couvrant les 78
+  vérifications HTTP, les 3 tests de rollback transactionnel, 4 tests de non-régression PR #1 et
+  2 contrôles outillage/OpenAPI. `composer test` recrée `database/test.sqlite` à chaque classe et
+  supprime la base de test en fin de run ; `database/abricot.sqlite` n'est jamais modifiée.
 - **Accessibilité / contrat front** : messages en français, codes d'erreur stables, `errors[]`
   (`field`, `message`) pour associer les erreurs aux champs côté React.
+- **Non bloquants** : A2 résolu par la suite PHPUnit versionnée ; A3 (`rowid` SQLite), A4
+  (validation avant 404) et A5 (pas de pagination des commentaires) restent documentés.
 
 ### 5. Documentation
 
