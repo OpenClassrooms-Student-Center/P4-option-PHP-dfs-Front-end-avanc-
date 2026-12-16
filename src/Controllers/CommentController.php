@@ -123,7 +123,7 @@ final class CommentController extends Controller
     {
         $taskId = $request->param('taskId');
 
-        if ($this->tasks->findById($request->param('id'), $taskId) === null) {
+        if (!$this->tasks->existsInProject($request->param('id'), $taskId)) {
             throw HttpException::notFound('Tâche non trouvée', 'TASK_NOT_FOUND');
         }
 

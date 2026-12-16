@@ -78,6 +78,18 @@ final class TaskRepository
     }
 
     /**
+     * Vérifie qu'une tâche appartient au projet en une requête légère,
+     * sans hydrater la tâche (contrairement à findById).
+     */
+    public function existsInProject(string $projectId, string $taskId): bool
+    {
+        $statement = $this->db->prepare('SELECT 1 FROM tasks WHERE id = ? AND projectId = ?');
+        $statement->execute([$taskId, $projectId]);
+
+        return (bool) $statement->fetchColumn();
+    }
+
+    /**
      * Crée la tâche et ses assignations dans une transaction (tout ou rien).
      *
      * @param array{title: string, description: ?string, status: string, priority: string, dueDate: ?string} $fields
@@ -226,12 +238,17 @@ final class TaskRepository
         }
 
         $now = Clock::now();
-        $statement = $this->db->prepare(
-            'INSERT INTO task_assignees (id, assignedAt, taskId, userId) VALUES (?, ?, ?, ?)'
-        );
+        $rows = [];
+        $values = [];
         foreach ($userIds as $userId) {
-            $statement->execute([Id::generate(), $now, $taskId, $userId]);
+            $rows[] = '(?, ?, ?, ?)';
+            array_push($values, Id::generate(), $now, $taskId, $userId);
         }
+
+        // Un seul INSERT multi-lignes, quel que soit le nombre d'assignés (pas de requête en boucle)
+        $this->db->prepare(
+            'INSERT INTO task_assignees (id, assignedAt, taskId, userId) VALUES ' . implode(', ', $rows)
+        )->execute($values);
     }
 
     // ---------- Hydratation ----------
