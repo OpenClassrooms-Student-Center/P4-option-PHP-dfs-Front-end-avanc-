@@ -176,14 +176,12 @@ Toutes les routes, sauf `/auth/register`, `/auth/login` et `/health`, nécessite
 | ✅   | GET                | `/dashboard/assigned-tasks`                       | Tâches assignées (les plus urgentes d'abord)                              |
 | ✅   | GET                | `/dashboard/projects-with-tasks`                  | Projets où l'on a des tâches assignées                                   |
 | ✅   | GET                | `/dashboard/stats`                                | Statistiques personnelles                                                   |
-| 🔍   | GET                | `/projects/:id/tasks`                             | Tâches d'un projet —**PR `feature/tasks-read`**                           |
-| 🔍   | GET                | `/projects/:id/tasks/:taskId`                     | Détail d'une tâche —**PR `feature/tasks-read`**                          |
-| 🛠️ | POST               | `/projects/:id/tasks`                             | Créer une tâche —**à implémenter**                                     |
-| 🛠️ | PUT / DELETE       | `/projects/:id/tasks/:taskId`                     | Modifier / supprimer une tâche —**à implémenter**                       |
-| 🛠️ | GET / POST         | `/projects/:id/tasks/:taskId/comments`            | Lister / ajouter des commentaires —**à implémenter**                     |
-| 🛠️ | GET / PUT / DELETE | `/projects/:id/tasks/:taskId/comments/:commentId` | Détail / modification / suppression d'un commentaire —**à implémenter** |
-
-Les routes 🛠️ sont déjà déclarées dans `config/routes.php` mais répondent `501 NOT_IMPLEMENTED`.
+| ✅   | GET                | `/projects/:id/tasks`                             | Tâches d'un projet (les plus urgentes d'abord)                             |
+| ✅   | GET                | `/projects/:id/tasks/:taskId`                     | Détail d'une tâche                                                         |
+| ✅   | POST               | `/projects/:id/tasks`                             | Créer une tâche (avec ses assignations)                                    |
+| ✅   | PUT / DELETE       | `/projects/:id/tasks/:taskId`                     | Modifier / supprimer une tâche                                             |
+| ✅   | GET / POST         | `/projects/:id/tasks/:taskId/comments`            | Lister / ajouter des commentaires                                          |
+| ✅   | GET / PUT / DELETE | `/projects/:id/tasks/:taskId/comments/:commentId` | Détail / modifier / supprimer un commentaire                               |
 
 ### Format des réponses
 
@@ -261,11 +259,17 @@ Suivi : les cinq points bloquants ont été corrigés dans la PR (`perf(tasks)` 
 `URGENT → HIGH → MEDIUM → LOW`, `404 TASK_NOT_FOUND` sur tâche absente ou hors projet,
 `3` requêtes pour la liste), puis la PR a été fusionnée.
 
-### 3. Fonctionnalités à développer
+### 3. Back-end du périmètre obligatoire (étape 4)
 
-Les endpoints 🛠️ du tableau ci-dessus : création, modification et suppression des tâches (avec leurs
-assignations), et gestion complète des commentaires. Les règles à respecter sont décrites dans la section
-« Droits d'accès » et dans les commentaires `TODO` des contrôleurs et des repositories.
+La création, la modification et la suppression des tâches (avec leurs assignations) ainsi que le CRUD
+des commentaires sont implémentés sur la branche `feature/tasks-comments-crud` :
+
+- `TaskRepository::create/update/delete` : écritures en transaction (tout ou rien), remplacement en bloc
+  des assignations, suppression en cascade des assignations et commentaires ;
+- `CommentRepository` / `CommentController` : commentaires toujours filtrés par tâche, modification
+  réservée à l'auteur, suppression par l'auteur ou un administrateur du projet ;
+- règles d'accès : voir la section « Droits d'accès » ; codes d'erreur `VALIDATION_ERROR`,
+  `INVALID_ASSIGNEES`, `TASK_NOT_FOUND`, `COMMENT_NOT_FOUND` documentés dans `docs/openapi.yaml`.
 
 ### 4. Documentation
 
