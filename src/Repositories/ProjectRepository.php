@@ -168,6 +168,30 @@ final class ProjectRepository
         return (bool) $statement->fetchColumn();
     }
 
+    /**
+     * IDs, parmi $userIds, qui sont membres du projet (propriétaire inclus).
+     * Une seule requête, quel que soit le nombre d'IDs à vérifier.
+     *
+     * @param list<string> $userIds
+     * @return list<string>
+     */
+    public function filterMemberIds(string $projectId, array $userIds): array
+    {
+        if ($userIds === []) {
+            return [];
+        }
+
+        $statement = $this->db->prepare(
+            'SELECT u.id FROM users u
+             WHERE u.id IN (' . Database::placeholders($userIds) . ')
+               AND (u.id = (SELECT ownerId FROM projects WHERE id = ?)
+                    OR EXISTS (SELECT 1 FROM project_members m WHERE m.projectId = ? AND m.userId = u.id))'
+        );
+        $statement->execute([...$userIds, $projectId, $projectId]);
+
+        return array_column($statement->fetchAll(), 'id');
+    }
+
     public function addMember(string $projectId, string $userId, string $role): array
     {
         $memberId = $this->insertMember($projectId, $userId, $role);
