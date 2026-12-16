@@ -1176,6 +1176,7 @@ components:
           description: Date ISO 8601 ; null si aucune échéance
         assigneeIds:
           type: array
+          maxItems: 50
           description: IDs d'utilisateurs membres du projet (propriétaire inclus)
           items:
             type: string
@@ -1212,6 +1213,7 @@ components:
           nullable: true
         assigneeIds:
           type: array
+          maxItems: 50
           description: Remplace la liste des assignations ; un tableau vide la vide.
             Tous les IDs doivent être membres du projet.
           items:

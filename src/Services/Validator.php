@@ -15,6 +15,7 @@ final class Validator
     public const ROLES = ['ADMIN', 'CONTRIBUTOR'];
     public const TASK_STATUSES = ['TODO', 'IN_PROGRESS', 'DONE', 'CANCELLED'];
     public const TASK_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH', 'URGENT'];
+    public const MAX_ASSIGNEES = 50;
 
     private const PASSWORD_RULE_MESSAGE = 'Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)';
 
@@ -194,6 +195,11 @@ final class Validator
             $ids = $data['assigneeIds'];
             if (!is_array($ids) || !array_is_list($ids)) {
                 $errors[] = self::error('assigneeIds', "Les assignations doivent être un tableau d'IDs");
+            } elseif (count($ids) > self::MAX_ASSIGNEES) {
+                $errors[] = self::error(
+                    'assigneeIds',
+                    'La liste des assignations ne peut pas dépasser ' . self::MAX_ASSIGNEES . ' utilisateurs'
+                );
             } else {
                 foreach ($ids as $index => $id) {
                     if (!is_string($id) || trim($id) === '') {
