@@ -271,7 +271,23 @@ des commentaires sont implémentés sur la branche `feature/tasks-comments-crud`
 - règles d'accès : voir la section « Droits d'accès » ; codes d'erreur `VALIDATION_ERROR`,
   `INVALID_ASSIGNEES`, `TASK_NOT_FOUND`, `COMMENT_NOT_FOUND` documentés dans `docs/openapi.yaml`.
 
-### 4. Documentation
+### 4. Revue de la PR #2 — verdict final : ✅ prête à fusionner
+
+Revue réalisée le 16/12/2026 sur la branche `feature/tasks-comments-crud` (diff `main...de83f44`) :
+lecture du diff, analyse statique, 78 vérifications HTTP sur le jeu de données du seed, tests de
+rollback transactionnel, `composer lint` et validation OpenAPI.
+**Note complète : [`docs/reviews/PR-002-feature-tasks-comments-crud.md`](docs/reviews/PR-002-feature-tasks-comments-crud.md).**
+
+- **Bloquants corrigés** : B1 insertion des assignations en une requête multi-lignes au lieu d'une
+  requête par assigné (`de83f44`) ; B2 contrôle d'appartenance de la tâche en une requête légère pour
+  les routes commentaires (`de83f44`).
+- **Robustesse** : A1 liste `assigneeIds` bornée à 50 (`39d8ef9`), documentée dans OpenAPI.
+- **Sécurité** : IDOR tâche/projet et commentaire/tâche couverts (404), droits commentaires conformes
+  à la matrice (`403`), requêtes préparées uniquement, transactions avec rollback.
+- **Accessibilité / contrat front** : messages en français, codes d'erreur stables, `errors[]`
+  (`field`, `message`) pour associer les erreurs aux champs côté React.
+
+### 5. Documentation
 
 Chaque route ajoutée ou modifiée doit être documentée dans `docs/openapi.yaml` (visualisation sur http://localhost:8000/api-docs).
 
