@@ -327,4 +327,44 @@ final class TaskTest extends ApiTestCase
         $nonMemberDetail = self::request('GET', self::taskPath($tasks[0]['id']), self::$tokens['emma']);
         self::assertError(403, 'FORBIDDEN', $nonMemberDetail);
     }
+
+    /** Progression projet : _count expose le nombre total de tâches et celles terminées (DONE). */
+    public function testProjectCountsExposeDoneTasks(): void
+    {
+        $before = self::request('GET', '/projects/' . self::$projectId, self::$tokens['caroline']);
+        self::assertStatus(200, $before);
+        $base = $before->json['data']['project']['_count'];
+        self::assertIsInt($base['tasks']);
+        self::assertIsInt($base['doneTasks']);
+
+        $first = self::createTask(self::$tokens['alice'], ['title' => 'Première tâche']);
+        $second = self::createTask(self::$tokens['alice'], [
+            'title' => 'Deuxième tâche',
+            'status' => 'DONE',
+        ]);
+
+        $expected = ['tasks' => $base['tasks'] + 2, 'doneTasks' => $base['doneTasks'] + 1];
+        $detail = self::request('GET', '/projects/' . self::$projectId, self::$tokens['caroline']);
+        self::assertStatus(200, $detail);
+        self::assertSame($expected, $detail->json['data']['project']['_count']);
+
+        $list = self::request('GET', '/projects', self::$tokens['alice']);
+        self::assertStatus(200, $list);
+        $projects = [];
+        foreach ($list->json['data']['projects'] as $project) {
+            $projects[$project['id']] = $project;
+        }
+        self::assertSame($expected, $projects[self::$projectId]['_count']);
+
+        $finish = self::request('PUT', self::taskPath($first['id']), self::$tokens['alice'], ['status' => 'DONE']);
+        self::assertStatus(200, $finish);
+
+        $after = self::request('GET', '/projects/' . self::$projectId, self::$tokens['caroline']);
+        self::assertStatus(200, $after);
+        self::assertSame(
+            ['tasks' => $base['tasks'] + 2, 'doneTasks' => $base['doneTasks'] + 2],
+            $after->json['data']['project']['_count'],
+        );
+        self::assertSame('DONE', $second['status']);
+    }
 }

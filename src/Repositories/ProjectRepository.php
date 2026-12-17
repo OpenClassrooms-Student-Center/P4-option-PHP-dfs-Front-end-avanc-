@@ -20,7 +20,8 @@ final class ProjectRepository
     private const SELECT_PROJECT = '
         SELECT p.id, p.name, p.description, p.createdAt, p.updatedAt, p.ownerId,
                o.email AS ownerEmail, o.name AS ownerName,
-               (SELECT COUNT(*) FROM tasks t WHERE t.projectId = p.id) AS taskCount
+               (SELECT COUNT(*) FROM tasks t WHERE t.projectId = p.id) AS taskCount,
+               (SELECT COUNT(*) FROM tasks t WHERE t.projectId = p.id AND t.status = \'DONE\') AS doneTaskCount
         FROM projects p
         JOIN users o ON o.id = p.ownerId';
 
@@ -240,7 +241,10 @@ final class ProjectRepository
         return array_map(function (array $row) use ($membersByProject): array {
             $project = $this->mapProject($row);
             $project['members'] = $membersByProject[$row['id']] ?? [];
-            $project['_count'] = ['tasks' => (int) $row['taskCount']];
+            $project['_count'] = [
+                'tasks' => (int) $row['taskCount'],
+                'doneTasks' => (int) $row['doneTaskCount'],
+            ];
 
             return $project;
         }, $rows);
