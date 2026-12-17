@@ -1093,6 +1093,9 @@ components:
           properties:
             tasks:
               type: integer
+            doneTasks:
+              type: integer
+              description: Nombre de tâches du projet au statut DONE (progression)
         userRole:
           type: string
           enum:
