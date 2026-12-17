@@ -15,9 +15,13 @@ require $root . '/vendor/autoload.php';
 
 Dotenv::createImmutable($root)->safeLoad();
 
+// Une variable d'environnement DB_PATH (ex. base de test) est prioritaire sur le fichier .env,
+// que Dotenv::createImmutable ne réécrit pas.
+$dbPath = getenv('DB_PATH') ?: ($_ENV['DB_PATH'] ?? 'database/abricot.sqlite');
+
 $config = [
     'root' => $root,
-    'dbPath' => $root . '/' . ($_ENV['DB_PATH'] ?? 'database/abricot.sqlite'),
+    'dbPath' => $root . '/' . $dbPath,
     'jwtSecret' => $_ENV['JWT_SECRET'] ?? '',
     'jwtTtl' => (int) ($_ENV['JWT_TTL'] ?? 604800),
     'env' => $_ENV['APP_ENV'] ?? 'production',

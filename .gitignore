@@ -8,6 +8,10 @@
 *.sqlite-journal
 *.db
 
+# PHPUnit
+.phpunit.cache/
+.phpunit.result.cache
+
 # Front-end Node.js (ceinture et bretelles en plus de frontend/.gitignore)
 node_modules/
 .next/

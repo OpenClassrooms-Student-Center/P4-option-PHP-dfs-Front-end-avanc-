@@ -83,7 +83,7 @@
 
 | # | Constat | Suite proposée |
 |---|---|---|
-| A2 | Les 78 vérifications HTTP ont été jouées via un script externe, non versionné (le dépôt n'a pas d'outillage de tests) | Ajouter un script de fumée versionné ou PHPUnit si le projet s'étoffe |
+| ~~A2~~ | ~~Les 78 vérifications HTTP ont été jouées via un script externe, non versionné~~ | ✅ Résolu : suite PHPUnit versionnée dans `tests/`, `composer test` (18 tests autonomes, base de test isolée) |
 | A3 | `ORDER BY c.createdAt, c.rowid` est spécifique à SQLite | À revoir si la base change (compatible `id` de type CUID ou `createdAt` au microseconde) |
 | A4 | `PUT` sur tâche inexistante avec un corps invalide renvoie `400 VALIDATION_ERROR` avant le `404 TASK_NOT_FOUND` | Assumé et cohérent avec l'ordre du TODO ; aucune fuite d'information |
 | A5 | Pas de pagination sur la liste des commentaires (une tâche du seed en compte quelques-uns au plus) | À ajouter si le volume augmente |
@@ -117,3 +117,7 @@ Base initiale : seed (`5 projets, 17 tâches, 34 commentaires`), serveur PHP loc
 - `de83f44` — `perf(api): évite les requêtes en boucle et l'hydratation inutile` (B1, B2)
 - `39d8ef9` — `fix(tasks): borne à 50 le nombre d'assignés` (A1)
 - Re-exécution complète après correctifs : `78/78` vérifications OK, `composer lint` OK, base re-seedée.
+- Suite PHPUnit versionnée (`tests/`, `phpunit.xml.dist`, `composer test`) : **18 tests,
+  377 assertions, OK** (serveur `DB_PATH=database/test.sqlite composer start`, base recréée par
+  classe et partagée entre les tests d'une même classe, aucun état statique partagé) ;
+  `database/abricot.sqlite` inchangée (hash vérifié) et `database/test.sqlite` supprimée en fin de run.
