@@ -47,7 +47,7 @@ composer start
 | `composer db:init` | Recrée la base vide (⚠️ supprime les données)      |
 | `composer seed`    | Réinitialise les données de test (⚠️ vide la base) |
 | `composer lint`    | Vérifie la syntaxe de tous les fichiers PHP           |
-| `composer test`    | Lance la suite PHPUnit (18 tests, base `database/test.sqlite`, serveur `composer start` requis) |
+| `composer test`    | Lance la suite PHPUnit (19 tests, base `database/test.sqlite`, serveur `composer start` requis) |
 
 Pour explorer la base SQLite (`database/abricot.sqlite`), utilisez par exemple l'extension SQLite de votre IDE ou [DB Browser for SQLite](https://sqlitebrowser.org/).
 
@@ -104,12 +104,15 @@ npm run dev
 | `npm start` | Lance le build de production |
 | `npm run lint` | Analyse statique ESLint |
 
-La page d'accueil interroge `GET /health` **depuis le navigateur** : elle sert de test d'intégration
-front ↔ back et valide du même coup la configuration CORS. Si elle affiche « API injoignable »,
-vérifiez que le back-end tourne bien sur le port attendu.
+L'application s'ouvre sur `/login` (ou `/dashboard` si une session est active). Le tableau de bord
+propose trois vues (liste des tâches assignées, kanban mensuel par statut, projets avec tâches
+assignées), et les pages Projets / Mon compte complètent les parcours de l'étape 5.
+Le jeton JWT est conservé en `sessionStorage` (`abricot.token`) et envoyé en
+`Authorization: Bearer` ; aucun stockage dans `localStorage`, pas de cookie ni de BFF.
 
-Le framework CSS (Tailwind ou Bootstrap) sera arbitré après réception de la maquette Figma ;
-en attendant, la mise en forme repose sur `frontend/src/app/globals.css`.
+La mise en forme repose sur du **CSS natif** (`frontend/src/app/globals.css`), sans framework CSS
+ni dépendance npm ajoutée. Détails d'architecture, accessibilité, responsivité et écarts aux
+maquettes : [`frontend/README.md`](frontend/README.md).
 
 ---
 
@@ -130,8 +133,9 @@ src/
   Support/             Identifiants, dates, tri des tâches
 frontend/
   src/app/             Routes et layouts Next.js (App Router)
-  src/components/      Composants React
-  src/lib/api.ts       Client HTTP et types partagés de l'API
+  src/components/      Composants React (auth, layout, dashboard, projects, tasks, ui)
+  src/hooks/           Hooks (requêtes API, debounce)
+  src/lib/             Client HTTP, contexte d'authentification, endpoints et types
 ```
 
 ---
