@@ -1,19 +1,26 @@
-import { ApiStatus } from "@/components/api-status";
+"use client";
 
-export default function Home() {
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { LoadingBlock } from "@/components/ui/feedback";
+import { useAuth } from "@/lib/auth";
+
+/** Point d'entrée : redirige selon l'état de la session. */
+export default function HomePage() {
+  const { status } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.replace("/dashboard");
+    } else if (status === "anonymous") {
+      router.replace("/login");
+    }
+  }, [status, router]);
+
   return (
-    <main id="contenu" className="container">
-      <header>
-        <p className="eyebrow">Abricot.co</p>
-        <h1>Gestion de projets collaboratifs</h1>
-        <p className="muted">
-          Socle front-end Next.js (App Router, TypeScript). Le choix du framework CSS sera arrêté
-          après réception de la maquette Figma.
-        </p>
-      </header>
-
-      <ApiStatus />
-
+    <main id="contenu" className="page">
+      <LoadingBlock label="Ouverture de l'application…" />
     </main>
   );
 }
