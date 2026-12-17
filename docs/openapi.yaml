@@ -542,6 +542,46 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/ProjectNotFound"
+    post:
+      summary: Créer une tâche dans le projet (membres uniquement)
+      tags:
+        - Tâches
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskCreate"
+      responses:
+        "201":
+          description: Tâche créée, avec créateur, projet, assignations et commentaires
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          task:
+                            $ref: "#/components/schemas/Task"
+        "400":
+          description: Données invalides (VALIDATION_ERROR) ou assigné non membre
+            du projet (INVALID_ASSIGNEES)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ValidationError"
+                  - $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/ProjectNotFound"
   "/projects/{id}/tasks/{taskId}":
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -576,8 +616,246 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  # TODO (étudiant) : documenter ici les routes d'écriture des tâches et les commentaires
-  # (/projects/{id}/tasks..., /projects/{id}/tasks/{taskId}/comments...)
+    put:
+      summary: Mettre à jour partiellement une tâche (membres uniquement)
+      description: Les champs absents ne sont pas modifiés. Fournir assigneeIds
+        remplace la liste des assignations (un tableau vide la vide) ; null efface
+        description ou dueDate.
+      tags:
+        - Tâches
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskUpdate"
+      responses:
+        "200":
+          description: Tâche mise à jour, avec créateur, projet, assignations et commentaires
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          task:
+                            $ref: "#/components/schemas/Task"
+        "400":
+          description: Données invalides (VALIDATION_ERROR) ou assigné non membre
+            du projet (INVALID_ASSIGNEES)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ValidationError"
+                  - $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, ou tâche absente ou rattachée à un autre projet
+            (PROJECT_NOT_FOUND, TASK_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Supprimer une tâche du projet (membres uniquement, cascade sur assignations
+        et commentaires)
+      tags:
+        - Tâches
+      responses:
+        "200":
+          description: Tâche supprimée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Success"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, ou tâche absente ou rattachée à un autre projet
+            (PROJECT_NOT_FOUND, TASK_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  "/projects/{id}/tasks/{taskId}/comments":
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/TaskId"
+    get:
+      summary: Commentaires d'une tâche, dans l'ordre chronologique (membres uniquement)
+      tags:
+        - Commentaires
+      responses:
+        "200":
+          description: Commentaires de la tâche avec leur auteur
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          comments:
+                            type: array
+                            items:
+                              $ref: "#/components/schemas/Comment"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, ou tâche absente ou rattachée à un autre projet
+            (PROJECT_NOT_FOUND, TASK_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      summary: Ajouter un commentaire à une tâche (membres uniquement)
+      tags:
+        - Commentaires
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "201":
+          description: Commentaire ajouté, avec son auteur
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          comment:
+                            $ref: "#/components/schemas/Comment"
+        "400":
+          $ref: "#/components/responses/ValidationFailed"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, ou tâche absente ou rattachée à un autre projet
+            (PROJECT_NOT_FOUND, TASK_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  "/projects/{id}/tasks/{taskId}/comments/{commentId}":
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/TaskId"
+      - $ref: "#/components/parameters/CommentId"
+    get:
+      summary: Détail d'un commentaire de la tâche (membres uniquement)
+      tags:
+        - Commentaires
+      responses:
+        "200":
+          description: Commentaire avec son auteur
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          comment:
+                            $ref: "#/components/schemas/Comment"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, tâche absente ou hors projet, ou commentaire
+            absent de cette tâche (PROJECT_NOT_FOUND, TASK_NOT_FOUND, COMMENT_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      summary: Modifier un commentaire (auteur uniquement)
+      tags:
+        - Commentaires
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "200":
+          description: Commentaire mis à jour
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Success"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          comment:
+                            $ref: "#/components/schemas/Comment"
+        "400":
+          $ref: "#/components/responses/ValidationFailed"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, tâche absente ou hors projet, ou commentaire
+            absent de cette tâche (PROJECT_NOT_FOUND, TASK_NOT_FOUND, COMMENT_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Supprimer un commentaire (auteur ou administrateur du projet)
+      tags:
+        - Commentaires
+      responses:
+        "200":
+          description: Commentaire supprimé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Success"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Projet introuvable, tâche absente ou hors projet, ou commentaire
+            absent de cette tâche (PROJECT_NOT_FOUND, TASK_NOT_FOUND, COMMENT_NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /dashboard/assigned-tasks:
     get:
       summary: Tâches assignées à l'utilisateur connecté (les plus urgentes d'abord)
@@ -736,6 +1014,16 @@ components:
             success: false
             message: Tâche non trouvée
             error: TASK_NOT_FOUND
+    CommentNotFound:
+      description: Commentaire introuvable dans cette tâche
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            success: false
+            message: Commentaire non trouvé
+            error: COMMENT_NOT_FOUND
   schemas:
     User:
       type: object
@@ -851,6 +1139,95 @@ components:
         updatedAt:
           type: string
           format: date-time
+    TaskCreate:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          minLength: 2
+          maxLength: 200
+          example: Développer l'API REST
+        description:
+          type: string
+          maxLength: 1000
+          nullable: true
+        status:
+          type: string
+          enum:
+            - TODO
+            - IN_PROGRESS
+            - DONE
+            - CANCELLED
+          default: TODO
+        priority:
+          type: string
+          enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+            - URGENT
+          default: MEDIUM
+        dueDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date ISO 8601 ; null si aucune échéance
+        assigneeIds:
+          type: array
+          maxItems: 50
+          description: IDs d'utilisateurs membres du projet (propriétaire inclus)
+          items:
+            type: string
+          example: []
+    TaskUpdate:
+      type: object
+      description: Tous les champs sont optionnels ; seuls ceux fournis sont modifiés.
+      properties:
+        title:
+          type: string
+          minLength: 2
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 1000
+          nullable: true
+        status:
+          type: string
+          enum:
+            - TODO
+            - IN_PROGRESS
+            - DONE
+            - CANCELLED
+        priority:
+          type: string
+          enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+            - URGENT
+        dueDate:
+          type: string
+          format: date-time
+          nullable: true
+        assigneeIds:
+          type: array
+          maxItems: 50
+          description: Remplace la liste des assignations ; un tableau vide la vide.
+            Tous les IDs doivent être membres du projet.
+          items:
+            type: string
+    CommentInput:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          example: Pensez à vérifier les droits d'accès.
     Task:
       type: object
       properties:

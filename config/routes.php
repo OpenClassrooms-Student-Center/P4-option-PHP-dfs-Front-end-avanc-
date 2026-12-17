@@ -55,7 +55,7 @@ return static function (Router $router, PDO $db, array $config): void {
     $router->add('POST', '/projects/{id}/contributors', [$projectController, 'addContributor'], $projectMember);
     $router->add('DELETE', '/projects/{id}/contributors/{userId}', [$projectController, 'removeContributor'], $projectMember);
 
-    // Tâches (TODO étudiant : implémenter les méthodes de TaskController)
+    // Tâches (lecture : PR #1 ; création, modification et suppression : étape 4)
     $taskController = new TaskController($tasks, $projects);
     $router->add('GET', '/projects/{id}/tasks', [$taskController, 'index'], $projectMember);
     $router->add('GET', '/projects/{id}/tasks/{taskId}', [$taskController, 'show'], $projectMember);
@@ -63,7 +63,7 @@ return static function (Router $router, PDO $db, array $config): void {
     $router->add('PUT', '/projects/{id}/tasks/{taskId}', [$taskController, 'update'], $projectMember);
     $router->add('DELETE', '/projects/{id}/tasks/{taskId}', [$taskController, 'destroy'], $projectMember);
 
-    // Commentaires (TODO étudiant : implémenter les méthodes de CommentController)
+    // Commentaires (CRUD : étape 4)
     $commentController = new CommentController($comments, $tasks);
     $base = '/projects/{id}/tasks/{taskId}/comments';
     $router->add('GET', $base, [$commentController, 'index'], $projectMember);

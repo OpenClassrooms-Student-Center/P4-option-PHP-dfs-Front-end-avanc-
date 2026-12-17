@@ -6,6 +6,7 @@ namespace App\Repositories;
 
 use App\Core\Database;
 use App\Support\Clock;
+use App\Support\Id;
 use App\Support\TaskSorter;
 use PDO;
 
@@ -76,10 +77,117 @@ final class TaskRepository
         return $this->hydrate($statement->fetchAll())[0] ?? null;
     }
 
-    /*
-     * TODO (étudiant) : méthodes nécessaires à la création, la modification et la suppression des tâches.
-     * Pensez à créer une tâche et ses assignations dans une même transaction (tout ou rien).
+    /**
+     * Vérifie qu'une tâche appartient au projet en une requête légère,
+     * sans hydrater la tâche (contrairement à findById).
      */
+    public function existsInProject(string $projectId, string $taskId): bool
+    {
+        $statement = $this->db->prepare('SELECT 1 FROM tasks WHERE id = ? AND projectId = ?');
+        $statement->execute([$taskId, $projectId]);
+
+        return (bool) $statement->fetchColumn();
+    }
+
+    /**
+     * Crée la tâche et ses assignations dans une transaction (tout ou rien).
+     *
+     * @param array{title: string, description: ?string, status: string, priority: string, dueDate: ?string} $fields
+     * @param list<string> $assigneeIds
+     */
+    public function create(string $projectId, string $creatorId, array $fields, array $assigneeIds): array
+    {
+        $taskId = Id::generate();
+        $now = Clock::now();
+
+        $this->db->beginTransaction();
+        try {
+            $this->db->prepare(
+                'INSERT INTO tasks (id, title, description, status, priority, dueDate, createdAt, updatedAt, projectId, creatorId)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            )->execute([
+                $taskId,
+                $fields['title'],
+                $fields['description'],
+                $fields['status'],
+                $fields['priority'],
+                $fields['dueDate'],
+                $now,
+                $now,
+                $projectId,
+                $creatorId,
+            ]);
+
+            $this->insertAssignees($taskId, $assigneeIds);
+            $this->db->commit();
+        } catch (\Throwable $exception) {
+            $this->db->rollBack();
+            throw $exception;
+        }
+
+        return $this->findById($projectId, $taskId);
+    }
+
+    /**
+     * Met à jour la tâche et, si fournie, remplace la liste de ses assignations (transaction).
+     *
+     * @param array<string, mixed> $fields
+     * @param list<string>|null $assigneeIds null : conserver les assignations existantes
+     * @return array|null null si la tâche n'appartient pas au projet
+     */
+    public function update(string $projectId, string $taskId, array $fields, ?array $assigneeIds): ?array
+    {
+        $this->db->beginTransaction();
+        try {
+            $assignments = [];
+            $values = [];
+            foreach (['title', 'description', 'status', 'priority', 'dueDate'] as $column) {
+                if (array_key_exists($column, $fields)) {
+                    $assignments[] = "$column = ?";
+                    $values[] = $fields[$column];
+                }
+            }
+            $assignments[] = 'updatedAt = ?';
+            $values[] = Clock::now();
+            $values[] = $taskId;
+            $values[] = $projectId;
+
+            $statement = $this->db->prepare(
+                'UPDATE tasks SET ' . implode(', ', $assignments) . ' WHERE id = ? AND projectId = ?'
+            );
+            $statement->execute($values);
+
+            if ($statement->rowCount() === 0) {
+                $this->db->rollBack();
+
+                return null;
+            }
+
+            if ($assigneeIds !== null) {
+                $this->db->prepare('DELETE FROM task_assignees WHERE taskId = ?')->execute([$taskId]);
+                $this->insertAssignees($taskId, $assigneeIds);
+            }
+
+            $this->db->commit();
+        } catch (\Throwable $exception) {
+            $this->db->rollBack();
+            throw $exception;
+        }
+
+        return $this->findById($projectId, $taskId);
+    }
+
+    /**
+     * Supprime la tâche du projet ; assignations et commentaires suivent (ON DELETE CASCADE).
+     * @return bool false si la tâche n'appartient pas au projet
+     */
+    public function delete(string $projectId, string $taskId): bool
+    {
+        $statement = $this->db->prepare('DELETE FROM tasks WHERE id = ? AND projectId = ?');
+        $statement->execute([$taskId, $projectId]);
+
+        return $statement->rowCount() > 0;
+    }
 
     /**
      * Statistiques des tâches assignées à un utilisateur.
@@ -115,6 +223,32 @@ final class TaskRepository
             ],
             'projects' => ['total' => (int) $totals['projects']],
         ];
+    }
+
+    // ---------- Écritures ----------
+
+    /**
+     * Insère les assignations d'une tâche (la liste doit avoir été validée).
+     * @param list<string> $userIds
+     */
+    private function insertAssignees(string $taskId, array $userIds): void
+    {
+        if ($userIds === []) {
+            return;
+        }
+
+        $now = Clock::now();
+        $rows = [];
+        $values = [];
+        foreach ($userIds as $userId) {
+            $rows[] = '(?, ?, ?, ?)';
+            array_push($values, Id::generate(), $now, $taskId, $userId);
+        }
+
+        // Un seul INSERT multi-lignes, quel que soit le nombre d'assignés (pas de requête en boucle)
+        $this->db->prepare(
+            'INSERT INTO task_assignees (id, assignedAt, taskId, userId) VALUES ' . implode(', ', $rows)
+        )->execute($values);
     }
 
     // ---------- Hydratation ----------
