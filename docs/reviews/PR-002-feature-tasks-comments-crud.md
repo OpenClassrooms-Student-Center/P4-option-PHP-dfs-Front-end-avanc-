@@ -121,3 +121,6 @@ Base initiale : seed (`5 projets, 17 tâches, 34 commentaires`), serveur PHP loc
   377 assertions, OK** (serveur `DB_PATH=database/test.sqlite composer start`, base recréée par
   classe et partagée entre les tests d'une même classe, aucun état statique partagé) ;
   `database/abricot.sqlite` inchangée (hash vérifié) et `database/test.sqlite` supprimée en fin de run.
+- Mise à jour ultérieure (`f1803a6`) : l'ajout de `_count.doneTasks` a porté la suite à
+  **19 tests, 390 assertions** (vérifié le 18/12/2026) ; les chiffres ci-dessus restent ceux
+  constatés à la date de cette revue.

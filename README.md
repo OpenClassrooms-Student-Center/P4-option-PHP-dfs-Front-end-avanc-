@@ -1,8 +1,9 @@
 # Abricot.co — API back-end (PHP) et front-end (Next.js)
 
-Application **Abricot.co**, SaaS de gestion de projets et de tâches.
-Ce dépôt est le **starter back-end de l'option PHP** : une partie de l'API est déjà opérationnelle,
-une pull request d'un collègue est en attente de revue, et certaines fonctionnalités restent à développer.
+Application **Abricot.co**, SaaS de gestion de projets et de tâches (option PHP + React).
+Partie du starter back-end PHP fourni, l'API a été complétée (revue de la PR `feature/tasks-read`
+fusionnée le 16/12/2026, puis CRUD des tâches et des commentaires à l'étape 4) et connectée au
+front-end React développé à l'étape 5.
 
 Le dépôt héberge désormais les **deux applications** :
 
@@ -289,7 +290,7 @@ rollback transactionnel, `composer lint` et validation OpenAPI.
 - **Robustesse** : A1 liste `assigneeIds` bornée à 50 (`39d8ef9`), documentée dans OpenAPI.
 - **Sécurité** : IDOR tâche/projet et commentaire/tâche couverts (404), droits commentaires conformes
   à la matrice (`403`), requêtes préparées uniquement, transactions avec rollback.
-- **Tests** : suite PHPUnit versionnée (`tests/`, 18 tests autonomes, 377 assertions) couvrant la
+- **Tests** : suite PHPUnit versionnée (`tests/`, 19 tests autonomes, 390 assertions) couvrant la
   création/mise à jour/suppression des tâches, le CRUD et les droits des commentaires, les scopes
   projet → tâche → commentaire, les rollbacks transactionnels, la non-régression lecture et les
   contrôles lint/OpenAPI. Les tests utilisent le serveur lancé par
