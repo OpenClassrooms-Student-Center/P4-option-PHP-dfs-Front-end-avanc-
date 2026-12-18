@@ -156,3 +156,8 @@ npx tsc --noEmit
 npm run lint
 npm run build
 ```
+
+Audit automatisé axe-core (WCAG 2.1 AA) et contrôles de responsivité/clavier
+du 18/12/2026 : voir
+[`../docs/audits/accessibilite-responsivite-2026-12-18.md`](../docs/audits/accessibilite-responsivite-2026-12-18.md)
+(0 violation sur les 6 pages, aucun débordement horizontal à 375/768/1280 px).

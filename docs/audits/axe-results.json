@@ -1,0 +1,265 @@
+{
+  "generatedAt": "2026-12-18T10:53:25.821Z",
+  "base": "http://localhost:3000",
+  "projectName": "Application E-commerce",
+  "pages": {
+    "login": {
+      "passes": 27,
+      "incomplete": 0,
+      "violations": [],
+      "structure": {
+        "lang": "fr",
+        "title": "Connexion — Abricot",
+        "h1Count": 1,
+        "landmarks": {
+          "header": 0,
+          "nav": 0,
+          "main": 1,
+          "footer": 0
+        },
+        "skipLink": {
+          "href": "#contenu",
+          "targetExists": true
+        },
+        "imagesWithoutAlt": 0,
+        "inputs": 2
+      }
+    },
+    "register": {
+      "passes": 26,
+      "incomplete": 0,
+      "violations": [],
+      "structure": {
+        "lang": "fr",
+        "title": "Inscription — Abricot",
+        "h1Count": 1,
+        "landmarks": {
+          "header": 0,
+          "nav": 0,
+          "main": 1,
+          "footer": 0
+        },
+        "skipLink": {
+          "href": "#contenu",
+          "targetExists": true
+        },
+        "imagesWithoutAlt": 0,
+        "inputs": 2
+      }
+    },
+    "dashboard": {
+      "passes": 28,
+      "incomplete": 0,
+      "violations": [],
+      "structure": {
+        "lang": "fr",
+        "title": "Abricot — Gestion de projets",
+        "h1Count": 1,
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "skipLink": {
+          "href": "#contenu",
+          "targetExists": true
+        },
+        "imagesWithoutAlt": 0,
+        "inputs": 1
+      }
+    },
+    "projects": {
+      "passes": 22,
+      "incomplete": 0,
+      "violations": [],
+      "structure": {
+        "lang": "fr",
+        "title": "Abricot — Gestion de projets",
+        "h1Count": 1,
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "skipLink": {
+          "href": "#contenu",
+          "targetExists": true
+        },
+        "imagesWithoutAlt": 0,
+        "inputs": 0
+      }
+    },
+    "project-detail": {
+      "passes": 27,
+      "incomplete": 0,
+      "violations": [],
+      "structure": {
+        "lang": "fr",
+        "title": "Abricot — Gestion de projets",
+        "h1Count": 1,
+        "landmarks": {
+          "header": 3,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "skipLink": {
+          "href": "#contenu",
+          "targetExists": true
+        },
+        "imagesWithoutAlt": 0,
+        "inputs": 2
+      }
+    },
+    "profile": {
+      "passes": 25,
+      "incomplete": 0,
+      "violations": [],
+      "structure": {
+        "lang": "fr",
+        "title": "Abricot — Gestion de projets",
+        "h1Count": 1,
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "skipLink": {
+          "href": "#contenu",
+          "targetExists": true
+        },
+        "imagesWithoutAlt": 0,
+        "inputs": 5
+      }
+    }
+  },
+  "responsive": {
+    "login@mobile-375": {
+      "innerWidth": 375,
+      "documentScrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "hasHorizontalOverflow": false
+    },
+    "register@mobile-375": {
+      "innerWidth": 375,
+      "documentScrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "hasHorizontalOverflow": false
+    },
+    "dashboard@mobile-375": {
+      "innerWidth": 375,
+      "documentScrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "hasHorizontalOverflow": false
+    },
+    "projects@mobile-375": {
+      "innerWidth": 375,
+      "documentScrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "hasHorizontalOverflow": false
+    },
+    "project-detail@mobile-375": {
+      "innerWidth": 375,
+      "documentScrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "hasHorizontalOverflow": false
+    },
+    "profile@mobile-375": {
+      "innerWidth": 375,
+      "documentScrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "hasHorizontalOverflow": false
+    },
+    "login@tablette-768": {
+      "innerWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "register@tablette-768": {
+      "innerWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "dashboard@tablette-768": {
+      "innerWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "projects@tablette-768": {
+      "innerWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "project-detail@tablette-768": {
+      "innerWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "profile@tablette-768": {
+      "innerWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "login@desktop-1280": {
+      "innerWidth": 1280,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "hasHorizontalOverflow": false
+    },
+    "register@desktop-1280": {
+      "innerWidth": 1280,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "hasHorizontalOverflow": false
+    },
+    "dashboard@desktop-1280": {
+      "innerWidth": 1280,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "hasHorizontalOverflow": false
+    },
+    "projects@desktop-1280": {
+      "innerWidth": 1280,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "hasHorizontalOverflow": false
+    },
+    "project-detail@desktop-1280": {
+      "innerWidth": 1280,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "hasHorizontalOverflow": false
+    },
+    "profile@desktop-1280": {
+      "innerWidth": 1280,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "hasHorizontalOverflow": false
+    }
+  },
+  "keyboard": {
+    "dashboardTabs": {
+      "firstTabSelectedBefore": "true",
+      "selectedAfterArrowRight": [
+        "false",
+        "true",
+        "false"
+      ]
+    },
+    "projectModal": {
+      "openAfterClick": 1,
+      "focusInDialog": true,
+      "openAfterEscape": 0,
+      "focusAfterEscape": "BUTTON"
+    }
+  }
+}
