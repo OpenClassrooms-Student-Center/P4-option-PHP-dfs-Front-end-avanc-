@@ -303,7 +303,20 @@ rollback transactionnel, `composer lint` et validation OpenAPI.
 - **Non bloquants** : A2 résolu par la suite PHPUnit versionnée ; A3 (`rowid` SQLite), A4
   (validation avant 404) et A5 (pas de pagination des commentaires) restent documentés.
 
-### 5. Documentation
+### 5. Front-end et qualité (étapes 5 et 6)
+
+Le front-end React (branche `feature/frontend-react`) consomme l'API ci-dessus :
+authentification, dashboard trois vues, projets, tâches et commentaires, profil.
+La revue de code de cette branche (sécurité, contrat d'API, accessibilité,
+performance, maintenabilité) est consignée dans
+[`docs/reviews/PR-003-feature-frontend-react.md`](docs/reviews/PR-003-feature-frontend-react.md) —
+2 points bloquants d'accessibilité y ont été corrigés avant fusion.
+
+Les preuves de l'étape 6 (audit axe-core WCAG 2.1 AA à 0 violation, responsivité
+375–1280 px sans débordement, contrôles clavier, Lighthouse 97–100) sont
+versionnées dans [`docs/audits/`](docs/audits/).
+
+### 6. Documentation
 
 Chaque route ajoutée ou modifiée doit être documentée dans `docs/openapi.yaml` (visualisation sur http://localhost:8000/api-docs).
 
