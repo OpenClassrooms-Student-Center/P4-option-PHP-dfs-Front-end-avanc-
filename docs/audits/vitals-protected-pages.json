@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-18T10:56:42.918Z",
+  "method": "Chromium headless, viewport 1280x800, médiane de 3 runs par page",
+  "pages": {
+    "dashboard": {
+      "runs": [
+        {
+          "fcp": 72,
+          "lcp": 204,
+          "cls": 0.0110985107421875,
+          "ttfb": 8.099999999627471,
+          "domContentLoaded": 60.09999999962747,
+          "load": 73.90000000037253,
+          "resources": 25,
+          "transferBytes": 41972
+        },
+        {
+          "fcp": 32,
+          "lcp": 96,
+          "cls": 0.0110985107421875,
+          "ttfb": 4.5,
+          "domContentLoaded": 23.199999999254942,
+          "load": 42.19999999925494,
+          "resources": 25,
+          "transferBytes": 10700
+        },
+        {
+          "fcp": 40,
+          "lcp": 88,
+          "cls": 0.0110985107421875,
+          "ttfb": 3.900000000372529,
+          "domContentLoaded": 21.699999999254942,
+          "load": 39.5,
+          "resources": 25,
+          "transferBytes": 10700
+        }
+      ],
+      "median": {
+        "fcp": 40,
+        "lcp": 96,
+        "cls": 0.0110985107421875,
+        "load": 42.19999999925494,
+        "transferBytes": 10700
+      }
+    },
+    "projects": {
+      "runs": [
+        {
+          "fcp": 32,
+          "lcp": 120,
+          "cls": 0,
+          "ttfb": 4.400000000372529,
+          "domContentLoaded": 35.80000000074506,
+          "load": 35.90000000037253,
+          "resources": 21,
+          "transferBytes": 9109
+        },
+        {
+          "fcp": 32,
+          "lcp": 116,
+          "cls": 0,
+          "ttfb": 3.699999999254942,
+          "domContentLoaded": 23.09999999962747,
+          "load": 39.09999999962747,
+          "resources": 21,
+          "transferBytes": 9109
+        },
+        {
+          "fcp": 40,
+          "lcp": 104,
+          "cls": 0,
+          "ttfb": 3.800000000745058,
+          "domContentLoaded": 22.5,
+          "load": 37.600000001490116,
+          "resources": 21,
+          "transferBytes": 9109
+        }
+      ],
+      "median": {
+        "fcp": 32,
+        "lcp": 116,
+        "cls": 0,
+        "load": 37.600000001490116,
+        "transferBytes": 9109
+      }
+    },
+    "project-detail": {
+      "runs": [
+        {
+          "fcp": 32,
+          "lcp": 128,
+          "cls": 0.07118443298339844,
+          "ttfb": 5.199999999254942,
+          "domContentLoaded": 34.5,
+          "load": 34.69999999925494,
+          "resources": 21,
+          "transferBytes": 10257
+        },
+        {
+          "fcp": 40,
+          "lcp": 116,
+          "cls": 0.07118443298339844,
+          "ttfb": 4.300000000745058,
+          "domContentLoaded": 24.59999999962747,
+          "load": 33.90000000037253,
+          "resources": 21,
+          "transferBytes": 10257
+        },
+        {
+          "fcp": 36,
+          "lcp": 124,
+          "cls": 0.07118443298339844,
+          "ttfb": 3.799999998882413,
+          "domContentLoaded": 26.09999999962747,
+          "load": 37.19999999925494,
+          "resources": 21,
+          "transferBytes": 10257
+        }
+      ],
+      "median": {
+        "fcp": 36,
+        "lcp": 124,
+        "cls": 0.07118443298339844,
+        "load": 34.69999999925494,
+        "transferBytes": 10257
+      }
+    },
+    "profile": {
+      "runs": [
+        {
+          "fcp": 48,
+          "lcp": 108,
+          "cls": 0,
+          "ttfb": 7.5,
+          "domContentLoaded": 39.09999999962747,
+          "load": 43.40000000037253,
+          "resources": 18,
+          "transferBytes": 10428
+        },
+        {
+          "fcp": 32,
+          "lcp": 96,
+          "cls": 0,
+          "ttfb": 4.099999999627471,
+          "domContentLoaded": 22.399999998509884,
+          "load": 38.79999999888241,
+          "resources": 18,
+          "transferBytes": 7999
+        },
+        {
+          "fcp": 32,
+          "lcp": 96,
+          "cls": 0,
+          "ttfb": 3.900000000372529,
+          "domContentLoaded": 21.40000000037253,
+          "load": 37.19999999925494,
+          "resources": 18,
+          "transferBytes": 7999
+        }
+      ],
+      "median": {
+        "fcp": 32,
+        "lcp": 96,
+        "cls": 0,
+        "load": 38.79999999888241,
+        "transferBytes": 7999
+      }
+    }
+  }
+}

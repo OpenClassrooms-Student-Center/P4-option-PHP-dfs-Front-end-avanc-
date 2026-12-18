@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-18T10:57:20.190Z",
+  "tool": "lighthouse 13.9.0 (Chromium headless Playwright), catégories performance/accessibility/best-practices, throttling Lighthouse par défaut",
+  "runs": {
+    "login-mobile": {
+      "url": "http://localhost:3000/login",
+      "lighthouseVersion": "13.9.0",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "metrics": {
+        "firstContentfulPaint": {
+          "display": "0.8 s",
+          "numericMs": 768
+        },
+        "largestContentfulPaint": {
+          "display": "2.3 s",
+          "numericMs": 2280
+        },
+        "totalBlockingTime": {
+          "display": "120 ms",
+          "numericMs": 120
+        },
+        "cumulativeLayoutShift": {
+          "display": "0",
+          "numericValue": 0
+        },
+        "speedIndex": {
+          "display": "0.8 s",
+          "numericMs": 768
+        }
+      }
+    },
+    "login-desktop": {
+      "url": "http://localhost:3000/login",
+      "lighthouseVersion": "13.9.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "metrics": {
+        "firstContentfulPaint": {
+          "display": "0.2 s",
+          "numericMs": 218
+        },
+        "largestContentfulPaint": {
+          "display": "0.4 s",
+          "numericMs": 378
+        },
+        "totalBlockingTime": {
+          "display": "0 ms",
+          "numericMs": 0
+        },
+        "cumulativeLayoutShift": {
+          "display": "0",
+          "numericValue": 0
+        },
+        "speedIndex": {
+          "display": "0.2 s",
+          "numericMs": 241
+        }
+      }
+    },
+    "register-mobile": {
+      "url": "http://localhost:3000/register",
+      "lighthouseVersion": "13.9.0",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "metrics": {
+        "firstContentfulPaint": {
+          "display": "0.8 s",
+          "numericMs": 765
+        },
+        "largestContentfulPaint": {
+          "display": "0.8 s",
+          "numericMs": 765
+        },
+        "totalBlockingTime": {
+          "display": "100 ms",
+          "numericMs": 97
+        },
+        "cumulativeLayoutShift": {
+          "display": "0",
+          "numericValue": 0
+        },
+        "speedIndex": {
+          "display": "0.8 s",
+          "numericMs": 765
+        }
+      }
+    },
+    "register-desktop": {
+      "url": "http://localhost:3000/register",
+      "lighthouseVersion": "13.9.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "metrics": {
+        "firstContentfulPaint": {
+          "display": "0.2 s",
+          "numericMs": 212
+        },
+        "largestContentfulPaint": {
+          "display": "0.3 s",
+          "numericMs": 332
+        },
+        "totalBlockingTime": {
+          "display": "0 ms",
+          "numericMs": 0
+        },
+        "cumulativeLayoutShift": {
+          "display": "0",
+          "numericValue": 0
+        },
+        "speedIndex": {
+          "display": "0.3 s",
+          "numericMs": 257
+        }
+      }
+    }
+  }
+}

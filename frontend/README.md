@@ -161,3 +161,6 @@ Audit automatisé axe-core (WCAG 2.1 AA) et contrôles de responsivité/clavier
 du 18/12/2026 : voir
 [`../docs/audits/accessibilite-responsivite-2026-12-18.md`](../docs/audits/accessibilite-responsivite-2026-12-18.md)
 (0 violation sur les 6 pages, aucun débordement horizontal à 375/768/1280 px).
+Performances mesurées le même jour (Lighthouse 97–100 sur les pages publiques,
+Web Vitals sur les pages protégées) :
+[`../docs/audits/performance-2026-12-18.md`](../docs/audits/performance-2026-12-18.md).
