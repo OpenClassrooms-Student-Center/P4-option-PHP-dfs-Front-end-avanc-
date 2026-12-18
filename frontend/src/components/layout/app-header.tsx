@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { IconDashboard, IconFolder, IconLogout, IconUser } from "@/components/ui/icons";
 import { useAuth } from "@/lib/auth";
-import { displayName } from "@/lib/format";
+import { displayName, initials } from "@/lib/format";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Tableau de bord", Icon: IconDashboard, match: "/dashboard" },
@@ -83,7 +83,7 @@ export function AppHeader() {
             className="account-menu__trigger"
             aria-haspopup="true"
             aria-expanded={menuOpen}
-            aria-label={`Menu de ${displayName(user)}`}
+            aria-label={`${initials(user)} — Menu de ${displayName(user)}`}
             onClick={() => setMenuOpen((value) => !value)}
           >
             {user && <Avatar user={user} size="md" tone="soft" />}

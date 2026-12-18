@@ -16,7 +16,36 @@ type ModalProps = {
  */
 export function Modal({ open, title, onClose, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
+
+  // Rend le focus à l'élément déclencheur. Appelé par l'événement DOM `close`
+  // pour couvrir aussi la fermeture native (Échap), qui ne repasse pas par l'effet.
+  const restoreFocus = () => {
+    const target = returnFocusRef.current;
+    returnFocusRef.current = null;
+    if (target && target.isConnected) {
+      // Différé d'un tour : pendant l'événement `close`, l'arrière-plan peut
+      // encore être inerte, ce qui empêcherait la prise de focus.
+      window.setTimeout(() => target.focus(), 0);
+    }
+  };
+
+  // Le parent démonte souvent la modale à la fermeture (close -> démontage) :
+  // l'événement DOM `close` ne peut alors pas servir de point de restauration.
+  // Le nettoyage du démontage couvre Échap, le voile, les boutons et le démontage.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+    dialog.addEventListener("close", restoreFocus);
+    return () => {
+      dialog.removeEventListener("close", restoreFocus);
+      restoreFocus();
+    };
+    // restoreFocus ne lit que des refs : abonnement unique au montage.
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -24,6 +53,8 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
       return;
     }
     if (open && !dialog.open) {
+      // Mémorise l'élément déclencheur pour lui rendre le focus à la fermeture.
+      returnFocusRef.current = document.activeElement as HTMLElement | null;
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
